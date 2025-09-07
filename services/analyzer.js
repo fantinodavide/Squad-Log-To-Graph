@@ -128,13 +128,13 @@ export default class Analyzer extends EventEmitter {
                     data.incrementCounter('players', 1);
                 }
 
-                regex = /^\[([0-9.:-]+)]\[([ 0-9]*)]LogNet: UChannel::Close: Sending CloseBunch\. ChIndex == [0-9]+\. Name: \[UChannel\] ChIndex: [0-9]+, Closing: [0-9]+ \[UNetConnection\] RemoteAddr: (.+):[0-9]+, Name: (Steam|EOSIp)NetConnection_[0-9]+, Driver: GameNetDriver (Steam|EOS)NetDriver_[0-9]+, IsServer: YES, PC: ([^ ]+PlayerController_C_[0-9]+), Owner: [^ ]+PlayerController_C_[0-9]+/
+                regex = /^\[([\d.:-]+)\]\[[ \d]*\]LogNet: UChannel::Close: Sending CloseBunch\..+PC: ([^ ]+PlayerController_C_[0-9]+),/;
                 res = regex.exec(line);
                 if (res) {
                     data.getVar('CalculateLiveTime')(data)
                     data.incrementCounter('players', -1);
                     const disconnectionTimesByPlayerController = data.getVar('disconnectionTimesByPlayerController')
-                    disconnectionTimesByPlayerController[ res[ 6 ] ] = this.getDateTime(res[ 1 ])
+                    disconnectionTimesByPlayerController[ res[ 2 ] ] = this.getDateTime(res[ 1 ])
                     return;
                 }
 
